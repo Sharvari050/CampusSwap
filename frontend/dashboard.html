@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account - CampusSwap</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Campus<span>Swap</span></a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title" id="welcome">My Account</h1>
+    <p class="subtitle" id="profile"></p>
+
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="listings">My listings</button>
+        <button class="tab" data-tab="purchases">Purchases</button>
+        <button class="tab" data-tab="sales">Sales</button>
+        <button class="tab" data-tab="wishlist">Wishlist</button>
+        <button class="tab" data-tab="exchanges">Exchanges</button>
+      </div>
+      <div id="tabContent"><p class="empty">Loading…</p></div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

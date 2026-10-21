@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - CampusSwap</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+    .stat::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gradient); }
+    .stat .num { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; }
+    .stat .lbl { color: var(--muted); font-size: .875rem; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+    .source { font-size: .8rem; color: var(--muted); font-family: monospace; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Campus<span>Swap</span></a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Admin reports</h1>
+    <p class="subtitle">Every table below is read live from a database view. The source is shown under each heading.</p>
+    <div id="content"><p class="empty">Loading…</p></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

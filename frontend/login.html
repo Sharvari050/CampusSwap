@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in - CampusSwap</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Campus<span>Swap</span></a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container narrow" style="max-width:480px">
+    <div class="auth-intro">
+      <h1 class="page-title">Welcome to CampusSwap</h1>
+      <p class="subtitle" style="margin:0">Log in to buy, sell and swap with students on your campus.</p>
+    </div>
+    <div class="panel" style="padding:28px;box-shadow:var(--shadow)">
+      <div style="text-align:center">
+      <div class="tabs">
+        <button class="tab active" data-tab="loginForm">Log in</button>
+        <button class="tab" data-tab="registerForm">Register</button>
+      </div>
+      </div>
+
+      <form id="loginForm">
+        <label for="loginEmail">College email</label>
+        <input type="email" id="loginEmail" required autocomplete="email">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password">
+        <button class="btn full" type="submit">Log in</button>
+        <div class="msg" id="loginMsg"></div>
+        <div class="demo-box">🔑 <b>Demo accounts</b> (password <b>demo123</b>):<br>dev@college.edu · sneha@college.edu · admin@campusswap.edu</div>
+      </form>
+
+      <form id="registerForm" hidden>
+        <label for="regName">Full name</label>
+        <input id="regName" required>
+        <label for="regEmail">College email</label>
+        <input type="email" id="regEmail" required autocomplete="email">
+        <label for="regPhone">Phone (optional)</label>
+        <input id="regPhone" inputmode="tel" maxlength="15">
+        <div class="row">
+          <div>
+            <label for="regBranch">Branch</label>
+            <select id="regBranch" required></select>
+          </div>
+          <div>
+            <label for="regSemester">Semester</label>
+            <select id="regSemester" required></select>
+          </div>
+        </div>
+        <label for="regPassword">Password (min 6 characters)</label>
+        <input type="password" id="regPassword" required minlength="6" autocomplete="new-password">
+        <button class="btn full" type="submit">Create account</button>
+        <div class="msg" id="registerMsg"></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

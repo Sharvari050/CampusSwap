@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell an item - CampusSwap</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Campus<span>Swap</span></a>
+    <nav id="nav"></nav>
+  </header>
+
+  <main class="container narrow">
+    <h1 class="page-title">Sell or exchange an item</h1>
+    <p class="subtitle">If your book is already in our catalogue, pick it — otherwise add it as a new product.</p>
+
+    <form class="panel" id="sellForm">
+      <h3><span class="step">1</span>What are you selling?</h3>
+      <div class="mode-pick">
+        <label class="check"><input type="radio" name="mode" value="existing" checked> 📚 Pick from catalogue</label>
+        <label class="check"><input type="radio" name="mode" value="new"> ➕ Add a new product</label>
+      </div>
+
+      <div id="existingBox">
+        <label for="productId">Product</label>
+        <select id="productId"></select>
+      </div>
+
+      <div id="newBox" hidden>
+        <label for="pName">Product name</label>
+        <input id="pName" maxlength="150" placeholder="e.g. Computer Networks">
+        <div class="row">
+          <div><label for="pAuthor">Author / brand</label><input id="pAuthor" maxlength="100"></div>
+          <div><label for="pEdition">Edition</label><input id="pEdition" maxlength="30" placeholder="e.g. 5th"></div>
+        </div>
+        <label for="pCategory">Category</label>
+        <select id="pCategory"></select>
+        <div class="row">
+          <div><label for="pBranch">Branch (optional)</label><select id="pBranch"></select></div>
+          <div><label for="pSemester">Semester (optional)</label><select id="pSemester"></select></div>
+        </div>
+        <label>Subjects it covers (optional)</label>
+        <div class="checks" id="pSubjects"></div>
+      </div>
+
+      <h3 style="margin-top:28px"><span class="step">2</span>Your copy</h3>
+      <div class="row">
+        <div><label for="price">Price (₹)</label><input type="number" id="price" min="0" step="1" required></div>
+        <div>
+          <label for="condition">Condition</label>
+          <select id="condition"><option>New</option><option>Like New</option><option selected>Good</option><option>Fair</option><option>Poor</option></select>
+        </div>
+      </div>
+      <label for="type">Available for</label>
+      <select id="type">
+        <option value="Sale">Sale only</option>
+        <option value="Exchange">Exchange only</option>
+        <option value="Both">Sale or exchange</option>
+      </select>
+      <label for="description">Notes for buyers (optional)</label>
+      <textarea id="description" rows="3" maxlength="500" placeholder="Highlighting, missing pages, accessories…"></textarea>
+
+      <button class="btn full" type="submit">Publish listing</button>
+      <div class="msg" id="sellMsg"></div>
+    </form>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/sell.js"></script>
+</body>
+</html>

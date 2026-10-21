@@ -1,0 +1,13 @@
+{
+  "name": "campusswap",
+  "version": "1.0.0",
+  "description": "CampusSwap - student-to-student marketplace (DBMS mini project)",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm install --prefix backend",
+    "start": "node backend/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
